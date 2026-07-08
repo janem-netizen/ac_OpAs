@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AC21 Industrial Systems — Clickable Cross-Department Assistant</title>
+<style>
+:root{
+  --bg:#06101C; --bg2:#0A1928; --panel:#0E2033; --panel2:#102A43;
+  --blue:#38BDF8; --orange:#FF6A00; --text:#F8FBFF; --muted:#B7C4D6;
+  --line:rgba(56,189,248,.24); --oline:rgba(255,106,0,.34);
+  --green:#22C55E; --red:#EF4444; --yellow:#F59E0B;
+  --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:34px 20px; font-family:var(--font); color:var(--text);
+  background:
+    radial-gradient(circle at 82% 14%, rgba(56,189,248,.20), transparent 32%),
+    radial-gradient(circle at 16% 86%, rgba(255,106,0,.16), transparent 34%),
+    linear-gradient(135deg,#050B13 0%,#07111D 46%,#0A1928 100%);
+}
+.mockup{
+  width:min(1320px,100%); min-height:760px; position:relative; overflow:hidden;
+  border:1px solid var(--line); border-radius:30px;
+  background:linear-gradient(135deg,rgba(6,16,28,.97),rgba(10,25,40,.94));
+  box-shadow:0 40px 120px rgba(0,0,0,.48);
+}
+.mockup:before{
+  content:""; position:absolute; inset:0; opacity:.12; pointer-events:none;
+  background-image:linear-gradient(rgba(56,189,248,.18) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(56,189,248,.18) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.mockup:after{
+  content:""; position:absolute; right:-45px; top:54px; width:620px; height:320px; opacity:.20;
+  background:url("data:image/svg+xml,%3Csvg width='900' height='420' viewBox='0 0 900 420' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2338BDF8' stroke-width='2'%3E%3Cpath d='M52 330H840M80 330V206h80v124M226 330V150h118v180M430 330V100h154v230M658 330V190h102v140'/%3E%3Cpath d='M95 206l58-54h146l72-56h156l76 94h134l78 48'/%3E%3Ccircle cx='160' cy='330' r='24'/%3E%3Ccircle cx='344' cy='330' r='24'/%3E%3Ccircle cx='584' cy='330' r='24'/%3E%3Ccircle cx='760' cy='330' r='24'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+.content{position:relative; z-index:1; display:grid; grid-template-columns:.92fr 1.08fr; gap:40px; padding:54px 56px 48px;}
+.brand{display:flex; align-items:center; gap:18px; margin-bottom:38px}
+.brand-mark{width:58px;height:58px;border-radius:50%;border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-weight:950;letter-spacing:-.04em;background:rgba(255,106,0,.08);box-shadow:0 0 0 8px rgba(255,106,0,.06)}
+.brand strong{display:block;font-size:24px;letter-spacing:-.03em}
+.brand span{display:block;font:11px/1.3 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{font:700 13px/1.3 var(--mono);letter-spacing:.20em;text-transform:uppercase;color:var(--orange);display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.eyebrow:before{content:"";width:44px;height:2px;background:var(--orange)}
+h1{margin:0 0 18px;font-size:clamp(54px,5.6vw,86px);line-height:.98;letter-spacing:-.065em;font-weight:950}
+h1 span{color:var(--orange)}
+.subtitle{font-size:23px;line-height:1.42;color:var(--muted);max-width:620px;margin:0 0 28px}
+.route{margin:24px 0 26px;padding:22px 24px;border-radius:22px;border:1px solid var(--line);background:rgba(16,42,67,.72)}
+.route-title{font:700 15px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+.route-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.route-step{padding:10px 12px;border-radius:999px;border:1px solid rgba(56,189,248,.28);background:rgba(56,189,248,.08);font-size:15px;font-weight:800;color:#E8F3FF}.arrow{color:var(--orange);font-weight:950;font-size:20px}
+.bullets{display:grid;gap:14px;margin:24px 0 28px}.bullet{display:grid;grid-template-columns:34px 1fr;gap:14px;font-size:19px;line-height:1.45;color:#E8F3FF}.icon{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,106,0,.14);color:var(--orange);border:1px solid rgba(255,106,0,.32);font-weight:950}
+.impact{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border-radius:999px;border:1px solid rgba(255,106,0,.42);background:rgba(255,106,0,.12);font:800 14px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 18px 48px rgba(255,106,0,.18)}.impact b{color:var(--orange)}
+.right{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.scenario-tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{border:1px solid rgba(56,189,248,.26);background:rgba(16,42,67,.76);color:#E8F3FF;border-radius:999px;padding:11px 15px;font-weight:850;font-size:14px;cursor:pointer;transition:.18s}
+.tab:hover{border-color:var(--orange);transform:translateY(-1px)}.tab.active{background:var(--orange);border-color:var(--orange);color:white;box-shadow:0 14px 34px rgba(255,106,0,.22)}
+.teams{border-radius:26px;overflow:hidden;border:1px solid rgba(56,189,248,.30);background:#081320;box-shadow:0 30px 90px rgba(0,0,0,.46)}
+.titlebar{height:46px;background:rgba(255,255,255,.045);display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid rgba(56,189,248,.18)}
+.dot{width:12px;height:12px;border-radius:50%}.label{margin-left:10px;color:var(--muted);font:12px/1.3 var(--mono)}
+.teams-grid{display:grid;grid-template-columns:72px 210px 1fr;min-height:542px}
+.rail{background:#07111D;border-right:1px solid rgba(56,189,248,.16);padding:22px 0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.r-icon{width:38px;height:38px;border-radius:12px;background:rgba(56,189,248,.08);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:900;cursor:pointer}.r-icon.active{background:var(--orange);color:white}
+.channel-list{background:#0A1928;border-right:1px solid rgba(56,189,248,.16);padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+.channel-title{font-size:13px;color:var(--muted);font-weight:900;margin:4px 8px 8px;text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono)}
+.channel{display:flex;gap:10px;align-items:center;border-radius:14px;padding:11px 10px;cursor:pointer;border:1px solid transparent;color:var(--muted);transition:.16s}
+.channel:hover{background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.20)}.channel.active{background:rgba(255,106,0,.10);border-color:rgba(255,106,0,.28)}
+.c-avatar{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:950;flex:0 0 auto}.channel strong{display:block;color:#fff;font-size:13px}.channel span{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.chat{display:flex;flex-direction:column;min-width:0}.chat-head{height:72px;border-bottom:1px solid rgba(56,189,248,.16);display:flex;align-items:center;gap:14px;padding:0 22px}
+.avatar{width:42px;height:42px;border-radius:14px;background:#5B5FC7;display:flex;align-items:center;justify-content:center;color:white;font-weight:950;flex:0 0 auto}.chat-head strong{display:block;font-size:18px}.chat-head span{display:block;color:var(--green);font-size:13px;font-weight:800}.tag{margin-left:auto;color:var(--blue);border:1px solid rgba(56,189,248,.28);background:rgba(56,189,248,.08);border-radius:999px;padding:7px 12px;font:12px/1.3 var(--mono)}
+.thread{padding:24px;display:flex;flex-direction:column;gap:14px;height:470px;overflow:auto}.msg{display:flex;gap:12px;max-width:620px;opacity:0;transform:translateY(10px);animation:in .35s ease forwards}@keyframes in{to{opacity:1;transform:translateY(0)}}.bubble{border-radius:18px;padding:14px 16px;background:rgba(16,42,67,.86);border:1px solid rgba(56,189,248,.18);color:#E8F3FF;font-size:16px;line-height:1.55}.bubble strong{display:block;color:white;margin-bottom:4px}.bot .bubble{background:rgba(255,106,0,.10);border-color:rgba(255,106,0,.32)}
+.card{margin-top:12px;border-radius:16px;padding:15px;border:1px solid rgba(255,106,0,.42);background:rgba(255,106,0,.10)}.card-title{color:var(--orange);font-weight:950;margin-bottom:6px}
+.inputbar{height:58px;border-top:1px solid rgba(56,189,248,.16);display:flex;align-items:center;gap:10px;padding:10px 16px}.fake-input{flex:1;border:1px solid rgba(56,189,248,.18);background:rgba(255,255,255,.04);border-radius:12px;padding:11px 13px;color:var(--muted);font-size:14px}.send{width:36px;height:36px;border-radius:11px;background:var(--orange);display:flex;align-items:center;justify-content:center;color:white;font-weight:950}
+.signal-row,.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.signal,.metric{border-radius:18px;padding:18px;border:1px solid rgba(56,189,248,.22);background:rgba(16,42,67,.74);cursor:pointer;transition:.16s}.signal:hover,.metric:hover{border-color:var(--orange);transform:translateY(-1px)}.signal.active{border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,106,0,.14) inset}.signal b{display:block;color:white;font-size:15px}.signal span,.metric .txt{color:var(--muted);font-size:13px}.metric .num{font-size:34px;font-weight:950;color:var(--orange);letter-spacing:-.04em}
+@media(max-width:1080px){.content{grid-template-columns:1fr;padding:42px 26px}.teams-grid{grid-template-columns:1fr}.rail,.channel-list{display:none}.metrics,.signal-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="mockup">
+<div class="content">
+<div class="left">
+<div class="brand"><div class="brand-mark">AC21</div><div><strong>AC21 Industrial Systems</strong><span>AI-powered defense manufacturing</span></div></div>
+<div class="eyebrow">Cross-department assistant</div>
+<h1><span>01</span> Operational Assistant</h1>
+<p class="subtitle">Coordinates Sales, Supply Chain, Production and Finance in one controlled operational workflow.</p>
+<div class="route"><div class="route-title">Order flow governed end-to-end</div><div class="route-line"><div class="route-step">Request</div><div class="arrow">→</div><div class="route-step">Commit</div><div class="arrow">→</div><div class="route-step">Plan</div><div class="arrow">→</div><div class="route-step">Produce</div><div class="arrow">→</div><div class="route-step">Ship</div></div></div>
+<div class="bullets">
+<div class="bullet"><div class="icon">✓</div><div>One shared operating picture across Sales, Supply Chain, Production and Finance.</div></div>
+<div class="bullet"><div class="icon">!</div><div>RED / YELLOW signals surface supplier delays, border holds and machine breakdowns early.</div></div>
+<div class="bullet"><div class="icon">↗</div><div>Each risk is routed to the responsible owner with context, impact and recommended next action.</div></div>
+</div>
+<div class="impact"><b>Impact</b> · Fewer delays, less firefighting</div>
+</div>
+<div class="right">
+<div class="scenario-tabs">
+<button class="tab active" data-scenario="order">New order</button>
+<button class="tab" data-scenario="supplier">Supplier delay</button>
+<button class="tab" data-scenario="machine">Machine breakdown</button>
+<button class="tab" data-scenario="ceo">CEO view</button>
+</div>
+<div class="teams">
+<div class="titlebar"><span class="dot" style="background:#EF4444"></span><span class="dot" style="background:#F59E0B"></span><span class="dot" style="background:#22C55E"></span><span class="label">Microsoft Teams — Production Channel</span></div>
+<div class="teams-grid">
+<aside class="rail"><div class="r-icon">☰</div><div class="r-icon active">AI</div><div class="r-icon">▦</div><div class="r-icon">✉</div><div class="r-icon">＋</div></aside>
+<aside class="channel-list">
+<div class="channel-title">Channels</div>
+<div class="channel active" data-scenario="order"><div class="c-avatar" style="background:#0EA5E9">SA</div><div><strong>Sales</strong><span>new order</span></div></div>
+<div class="channel" data-scenario="supplier"><div class="c-avatar" style="background:#5E7A2E">SC</div><div><strong>Supply Chain</strong><span>supplier delay</span></div></div>
+<div class="channel" data-scenario="machine"><div class="c-avatar" style="background:#2E7D74">PR</div><div><strong>Production</strong><span>machine issue</span></div></div>
+<div class="channel" data-scenario="ceo"><div class="c-avatar" style="background:#334155">CEO</div><div><strong>Leadership</strong><span>risk summary</span></div></div>
+</aside>
+<main class="chat">
+<div class="chat-head"><div class="avatar">AI</div><div><strong id="chatTitle">AICORE · Operational Assistant</strong><span>Active · monitoring signals</span></div><div class="tag" id="tag">#ORDER-2911</div></div>
+<div class="thread" id="thread"></div>
+<div class="inputbar"><div class="fake-input">Click a scenario or channel to update the Teams conversation…</div><div class="send">➤</div></div>
+</main>
+</div></div>
+<div class="signal-row">
+<div class="signal active" data-scenario="supplier"><b>RED</b><span>Immediate decision required</span></div>
+<div class="signal" data-scenario="machine"><b>YELLOW</b><span>Risk needs monitoring</span></div>
+<div class="signal" data-scenario="ceo"><b>GREEN</b><span>Plan remains on track</span></div>
+</div>
+<div class="metrics"><div class="metric" data-scenario="order"><div class="num">1</div><div class="txt">workflow across departments</div></div><div class="metric" data-scenario="ceo"><div class="num">4</div><div class="txt">key operational teams aligned</div></div><div class="metric" data-scenario="supplier"><div class="num">24/7</div><div class="txt">risk monitoring and routing</div></div></div>
+</div>
+</div>
+</section>
+<script>
+const scenarios={
+order:{tag:"#ORDER-2911",title:"AICORE · New Order Flow",msgs:[
+["SA","Sales","New order received: 40 units. Client deadline — 25 business days.","user"],
+["AI","AICORE","Checking material availability, production load and finance approval thresholds.","bot"],
+["AI","AICORE","Order flow created: request → commit → plan → produce → ship.","bot","All departments are now aligned in one workflow."],
+["AI","AICORE","Routing planning task to Production and material check to Supply Chain.","bot"]]},
+supplier:{tag:"#SUP-RISK",title:"AICORE · Supplier Delay",msgs:[
+["SC","Supply Chain","Supplier reports a border hold. Control board shipment delayed by 5 days.","user"],
+["AI","AICORE","RED signal detected.","bot","2 orders are impacted. Production line #2 may slip by 4 days."],
+["AI","AICORE","Recommended action: approve alternative supplier at +7% cost to preserve the client deadline.","bot"],
+["FI","Finance","Cost impact reviewed. Approval required today to keep delivery on track.","user"]]},
+machine:{tag:"#MACHINE-03",title:"AICORE · Machine Breakdown",msgs:[
+["PR","Production","Machine #3 is down. Estimated repair time — 36 hours.","user"],
+["AI","AICORE","YELLOW signal created. Checking affected orders and available capacity.","bot"],
+["AI","AICORE","Suggested replanning: move urgent batch to line #1 and delay non-critical job by 1 day.","bot","No client deadline is currently missed."],
+["SA","Sales","Client-facing delivery remains unchanged. No escalation needed yet.","user"]]},
+ceo:{tag:"#CEO-VIEW",title:"AICORE · Leadership View",msgs:[
+["CEO","CEO","Give me the current status: delivery, cash impact and operational risks.","user"],
+["AI","AICORE","Executive snapshot prepared: 8 orders on track, 2 at risk, 1 decision required.","bot"],
+["AI","AICORE","Top risk: supplier delay on control boards. Recommended decision: approve alternative supplier today.","bot","Impact: fewer delays, less firefighting."],
+["AI","AICORE","Owners assigned: Supply Chain → supplier, Finance → approval, Production → updated plan.","bot"]]}
+};
+const thread=document.getElementById("thread"), tag=document.getElementById("tag"), title=document.getElementById("chatTitle");
+function render(key){
+ document.querySelectorAll("[data-scenario]").forEach(e=>e.classList.toggle("active",e.dataset.scenario===key));
+ const s=scenarios[key]; tag.textContent=s.tag; title.textContent=s.title; thread.innerHTML="";
+ s.msgs.forEach((m,i)=>setTimeout(()=>{
+  const el=document.createElement("div"); el.className="msg "+(m[3]==="bot"?"bot":"");
+  el.innerHTML=`<div class="avatar" style="background:${m[3]==="bot"?"#5B5FC7":"#0EA5E9"}">${m[0]}</div><div class="bubble"><strong>${m[1]}</strong>${m[2]}${m[4]?`<div class="card"><div class="card-title">Operational context</div>${m[4]}</div>`:""}</div>`;
+  thread.appendChild(el); thread.scrollTop=thread.scrollHeight;
+ },i*280));
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-scenario]"); if(t) render(t.dataset.scenario);});
+render("order");
+</script>
+</body>
+</html>
